@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vaishu Enterprises — website
 
-## Getting Started
+Built with Next.js (JavaScript, App Router). No database, no CMS.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Change the content
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+**All text, products, prices, contact details and image paths are in one file:**
+`content/site.js`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Lines marked `// SAMPLE` are placeholder values (prices, lead times, email,
+  address, stats, testimonials). Confirm them before going live.
+- **Hide all prices:** set `settings.showPrices` to `false`.
+- **Add a product:** copy one product block in `products`, give it a new `slug`
+  and a `category` that matches one of the `categories`. Its page appears at
+  `/products/<slug>` automatically. Add `badge: "Bestseller"` to show it on the home page.
+- **Images:** put photos in `public/images/` and use the path `/images/name.jpg`.
+  - `public/images/gallery/` — product photos, listed with descriptions in the
+    `gallery` section at the top of `content/site.js`.
+  - `public/images/work/` — real Vaishu projects cropped from Instagram reels.
+    Replace them with original high-resolution photos.
+  - Logos: `logo.png` (header), `logo-gold.png` (footer, transparent),
+    `logo-icon.png` (browser tab).
 
-## Learn More
+## Change the look
 
-To learn more about Next.js, take a look at the following resources:
+Brand colours (maroon, gold, cream) and fonts are at the top of `app/globals.css`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Enquiry list → future online payments
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Visitors add products and quantities to an **enquiry list** (works like a cart,
+saved in the browser) and send it on WhatsApp.
 
-## Deploy on Vercel
+- Cart state: `components/EnquiryProvider.js` (`items = [{ slug, qty }]`)
+- Cart page: `app/enquiry/page.js` + `components/EnquiryList.js`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To add payments later, keep the same `items` list and replace the
+"Send list on WhatsApp" button with a checkout (e.g. Razorpay) that sends the
+items to a server route for pricing.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Files
+
+```
+content/site.js     ← all content
+app/                ← pages: home, products, products/[slug], services, work, about, contact, enquiry
+components/         ← header, footer, product card, enquiry list, icons
+app/globals.css     ← all styles
+public/images/      ← photos and logo
+```
